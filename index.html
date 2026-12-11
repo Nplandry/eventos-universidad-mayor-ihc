@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B2558">
+  <title>Eventos Universidad Mayor · Prototipos IHC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0b2558;
+      --navy-deep: #081a3d;
+      --ink: #172033;
+      --muted: #3f4d5f;
+      --gold: #b08a32;
+      --bg: #eef2f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: Manrope, "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 80% 50% at 20% 0%, rgba(176, 138, 50, 0.18), transparent 55%),
+        radial-gradient(ellipse 70% 45% at 90% 10%, rgba(11, 37, 88, 0.12), transparent 50%),
+        var(--bg);
+      display: grid;
+      place-items: center;
+      padding: 32px 20px;
+    }
+    main {
+      width: min(520px, 100%);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .brand img {
+      width: 42px;
+      height: 50px;
+      object-fit: contain;
+    }
+    .brand strong {
+      display: block;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      color: var(--navy);
+    }
+    .brand span {
+      display: block;
+      margin-top: 2px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.8rem, 5vw, 2.35rem);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--navy-deep);
+    }
+    .lead {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.5;
+      max-width: 38ch;
+    }
+    .versions {
+      display: grid;
+      gap: 12px;
+    }
+    a.version {
+      display: grid;
+      gap: 4px;
+      text-decoration: none;
+      color: inherit;
+      background: white;
+      border: 1px solid #d9e1ec;
+      border-radius: 16px;
+      padding: 18px 18px 16px;
+      transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+    a.version:hover {
+      transform: translateY(-2px);
+      border-color: #c3cfde;
+      box-shadow: 0 12px 28px rgba(16, 36, 68, 0.1);
+    }
+    a.version em {
+      font-style: normal;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    a.version strong {
+      font-size: 1.2rem;
+      color: var(--navy);
+    }
+    a.version p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">
+      <img src="/img/logo-mayor.png" alt="Universidad Mayor">
+      <div>
+        <strong>UNIVERSIDAD MAYOR</strong>
+        <span>Prototipos IHC · Eventos</span>
+      </div>
+    </div>
+    <h1>Elige la versión del prototipo</h1>
+    <p class="lead">Dos iteraciones del mockup móvil para descubrir e inscribirte en actividades extracurriculares.</p>
+    <div class="versions">
+      <a class="version" href="/v1/">
+        <em>Versión 1</em>
+        <strong>Prototipo inicial</strong>
+        <p>Primera entrega con exploración, inscripción y navegación básica.</p>
+      </a>
+      <a class="version" href="/v2/">
+        <em>Versión 2</em>
+        <strong>Iteración de usabilidad</strong>
+        <p>Incluye filtros de disponibilidad y día, detalle enriquecido y logística post-inscripción.</p>
+      </a>
+    </div>
+  </main>
+</body>
+</html>

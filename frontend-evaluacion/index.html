@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08111c">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Usabilidad IHC">
+  <title>Propuesta para mejorar descubrimiento y participación extracurricular para estudiantes de la Universidad Mayor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Outfit:wght@400;500;600;700&display=swap">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="wrap">
+      <h1>Propuesta para mejorar descubrimiento y participación extracurricular para estudiantes de la Universidad Mayor</h1>
+      <div class="cupos" id="cupos"></div>
+    </div>
+  </header>
+  <div id="pipeline" class="pipeline hidden">
+    <div class="wrap">
+      <p class="kicker" id="pipe-label"></p>
+      <div class="progress" id="q-progress"></div>
+    </div>
+  </div>
+
+  <main>
+    <section id="cerrado" class="card hidden">
+      <p class="kicker">Cupos</p>
+      <h2>Ya están P1 a P10</h2>
+      <p>No quedan espacios en esta ronda.</p>
+    </section>
+
+    <section id="paso-consent" class="paso">
+      <div class="hero">
+        <p class="kicker">Consentimiento</p>
+        <h2>Vas a hacer un test de pensar en voz alta y luego un formulario. En total, menos de 10 minutos.</h2>
+        <p>Participas de forma voluntaria. Se observa cómo usas la interfaz, no tu desempeño. Puedes detenerte cuando quieras. En el informe aparecerás como P1 a P10. Cada pregunta se responde grabando tu voz.</p>
+      </div>
+      <div class="card">
+        <label for="nombre">Nombre y apellido</label>
+        <input id="nombre" type="text" autocomplete="name" placeholder="Nombre y apellido">
+        <label for="campus">Campus</label>
+        <select id="campus">
+          <option value="">Elige tu campus</option>
+          <option>Huechuraba</option>
+          <option>Manuel Montt</option>
+          <option>El Claustro</option>
+          <option>Temuco</option>
+          <option>Otro</option>
+        </select>
+        <label class="check"><input type="checkbox" id="acepto"> Acepto participar y que se grabe mi voz.</label>
+        <label for="firma">Firma</label>
+        <canvas id="firma" width="680" height="140"></canvas>
+        <div class="actions">
+          <button type="button" class="sec" id="limpiarFirma">Borrar firma</button>
+          <button type="button" id="empezar">Empezar</button>
+        </div>
+        <p class="error hidden" id="err0"></p>
+      </div>
+    </section>
+
+    <section id="paso-brief" class="paso hidden">
+      <div class="hero">
+        <p class="kicker">Antes de las tareas</p>
+        <h2>Piensa en voz alta</h2>
+        <p class="quote">Explica en voz alta lo que ves y lo que crees que hace cada cosa.</p>
+        <p>Mira la app un momento. Luego, en cada tarea, graba tu voz mientras la usas.</p>
+      </div>
+      <div class="q-grid">
+        <figure class="shot">
+          <img src="/img/t1.png" alt="App Eventos Universidad Mayor" width="401" height="873">
+          <figcaption>
+            <span>Recórrela un minuto antes de empezar</span>
+            <a href="https://ihcproto.vercel.app/v2/" target="_blank" rel="noopener">Ver la app</a>
+          </figcaption>
+        </figure>
+        <div class="card">
+          <p class="kicker">Cómo se responde</p>
+          <h2>Di lo que ves</h2>
+          <p>No hay respuestas correctas. Habla como si le explicaras la pantalla a alguien al lado.</p>
+          <div class="actions">
+            <a class="btn-sec" href="https://ihcproto.vercel.app/v2/" target="_blank" rel="noopener">Abrir la app</a>
+            <button type="button" id="seguirBrief">Ya la vi, empezar tareas</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="paso-q" class="paso hidden">
+      <div class="q-head">
+        <h2 id="q-titulo"></h2>
+        <p class="pregunta" id="q-texto"></p>
+      </div>
+      <div class="q-grid">
+        <figure class="shot">
+          <img id="q-img" alt="" width="401" height="873">
+          <figcaption>
+            <span id="q-cap"></span>
+            <a id="q-proto" href="https://ihcproto.vercel.app/v2/" target="_blank" rel="noopener">Abrir el prototipo</a>
+          </figcaption>
+        </figure>
+        <div class="voice-stage" id="voiceStage">
+          <p class="voice-kicker">Respuesta en voz</p>
+          <div class="orb">
+            <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+            <canvas id="voz" width="280" height="280"></canvas>
+            <button type="button" class="mic" id="btnGrabar" aria-label="Grabar voz">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/><path d="M8 21h8"/></svg>
+            </button>
+          </div>
+          <p class="timer" id="q-timer">00:00</p>
+          <p id="q-estado" class="hint"></p>
+          <div class="actions">
+            <button type="button" class="sec" id="btnDetener" disabled>Detener</button>
+            <button type="button" id="btnSiguiente" disabled>Siguiente</button>
+          </div>
+          <p class="error hidden" id="errQ"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="paso-sus" class="paso hidden">
+      <div class="hero">
+        <p class="kicker">SUS, 10 frases</p>
+        <h2>1 muy en desacuerdo, 5 muy de acuerdo</h2>
+      </div>
+      <div class="card">
+        <div class="sus" id="sus"></div>
+        <div class="actions"><button type="button" id="enviar">Enviar</button></div>
+        <p class="error hidden" id="err5"></p>
+      </div>
+    </section>
+
+    <section id="paso-fin" class="paso hidden">
+      <div class="card fin">
+        <p class="kicker">Listo</p>
+        <h2 id="fin"></h2>
+        <p>Gracias. Ya puedes cerrar la app.</p>
+      </div>
+    </section>
+
+    <button type="button" class="install" id="install">Instalar app</button>
+  </main>
+  <script src="/client.js"></script>
+</body>
+</html>

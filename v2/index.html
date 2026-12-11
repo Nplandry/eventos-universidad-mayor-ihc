@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B2558">
+  <title>Eventos Universidad Mayor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0b2558;
+      --navy-deep: #081a3d;
+      --ink: #172033;
+      --muted: #3f4d5f;
+      --line: #e4eaf1;
+      --bg: #f3f6f9;
+      --card: #ffffff;
+      --gold: #b08a32;
+      --gold-deep: #8d6d22;
+      --green: #1e9d57;
+      --ok-bg: #e7f6ee;
+      --ok-ink: #0f6b3c;
+      --warn-bg: #f8f1e4;
+      --warn-ink: #7a5314;
+      --shadow: 0 10px 28px rgba(16, 36, 68, 0.08);
+      --safe-top: env(safe-area-inset-top);
+      --safe-bot: env(safe-area-inset-bottom);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --fast: 180ms;
+      --mid: 280ms;
+      --slow: 420ms;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: Manrope, "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background: #d7dee8;
+    }
+    button, input { font-family: inherit; }
+    button { cursor: pointer; }
+    img { max-width: 100%; display: block; }
+
+    .stage {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+    }
+    .stage-label {
+      margin: 0 0 14px;
+      text-align: center;
+      color: var(--navy);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .stage-label span {
+      display: block;
+      margin-top: 4px;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .phone {
+      width: min(390px, 100%);
+      height: min(844px, calc(100dvh - 88px));
+      background: var(--bg);
+      border-radius: 32px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+      color: white;
+      flex-shrink: 0;
+      padding-top: var(--safe-top);
+      position: relative;
+      z-index: 3;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px 8px;
+      min-height: 64px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      margin-left: 6px;
+    }
+    .brand img {
+      width: 34px;
+      height: 40px;
+      object-fit: contain;
+      flex-shrink: 0;
+      display: block;
+    }
+    .brand-name { display: flex; flex-direction: column; line-height: 1; }
+    .brand-name small {
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+    .brand-name strong {
+      font-size: 18px;
+      letter-spacing: 0.08em;
+      font-weight: 800;
+    }
+    .brand-name em {
+      font-style: normal;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      opacity: 0.9;
+      margin-top: 3px;
+    }
+    .app-name {
+      margin: 4px 2px 4px;
+      color: var(--navy);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .detail-kicker {
+      margin: 12px 16px 0;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      color: white;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background var(--fast) var(--ease), transform var(--fast) var(--ease);
+    }
+    .icon-btn:active { transform: scale(0.92); background: rgba(255, 255, 255, 0.24); }
+    .icon-btn svg { width: 22px; height: 22px; }
+    .spacer { flex: 1; }
+    .avatar-btn {
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 50%;
+      background: #e7edf5;
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      transition: transform var(--fast) var(--ease), background var(--fast) var(--ease);
+    }
+    .avatar-btn:active { transform: scale(0.92); }
+    .avatar-btn svg { width: 22px; height: 22px; }
+
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 4px 16px 12px;
+      background: white;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 11px 14px;
+    }
+    .search svg { width: 18px; height: 18px; color: var(--muted); flex-shrink: 0; }
+    .search input {
+      border: 0;
+      outline: none;
+      width: 100%;
+      font-size: 16px;
+      background: transparent;
+      color: var(--ink);
+    }
+    .search:focus-within { box-shadow: 0 0 0 3px rgba(176, 138, 50, 0.45); }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 16px 22px;
+      scrollbar-width: none;
+    }
+    .filters {
+      display: grid;
+      gap: 12px;
+      margin: 4px 0 14px;
+    }
+    .segment {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 3px;
+      padding: 3px;
+      border-radius: 12px;
+      background: #e7edf5;
+    }
+    .segment-btn {
+      border: 0;
+      border-radius: 9px;
+      min-height: 38px;
+      padding: 8px 4px;
+      background: transparent;
+      color: #445468;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.1;
+      transition: background var(--mid) var(--ease), color var(--mid) var(--ease), transform var(--fast) var(--ease), box-shadow var(--mid) var(--ease);
+    }
+    .segment-btn:active { transform: scale(0.98); }
+    .segment-btn.active {
+      background: white;
+      color: var(--navy);
+      box-shadow: 0 1px 4px rgba(16, 36, 68, 0.12);
+    }
+    .day-scroll {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .day-chip {
+      border: 0;
+      background: white;
+      color: var(--navy);
+      border-radius: 999px;
+      min-height: 36px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(16, 36, 68, 0.06);
+      transition: background var(--mid) var(--ease), color var(--mid) var(--ease), transform var(--fast) var(--ease);
+    }
+    .day-chip:active { transform: scale(0.96); }
+    .day-chip.active {
+      background: var(--gold-deep);
+      color: white;
+    }
+    .info-box {
+      text-align: left;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 16px 0 0;
+      background: #f7f9fc;
+    }
+    .info-box h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+    .info-box p {
+      margin: 0 0 8px;
+      color: #314156;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .info-box p:last-child { margin-bottom: 0; }
+    .programa {
+      margin: 8px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 6px;
+    }
+    .programa li {
+      position: relative;
+      padding-left: 12px;
+      color: #314156;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .programa li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.55em;
+      width: 5px;
+      height: 5px;
+      background: var(--gold);
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      border: 0;
+      background: white;
+      color: var(--navy);
+      border-radius: 999px;
+      min-height: 44px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background var(--mid) var(--ease), color var(--mid) var(--ease), transform var(--fast) var(--ease);
+    }
+    .chip:active { transform: scale(0.96); }
+    .chip.active { background: var(--gold-deep); color: white; }
+
+    main {
+      flex: 1;
+      overflow-y: auto;
+      min-height: 0;
+    }
+    main.enter {
+      animation: screenIn var(--slow) var(--ease) both;
+    }
+    .mode-home main,
+    .mode-mine main,
+    .mode-notices main,
+    .mode-profile main {
+      background: var(--bg);
+      border-radius: 26px 26px 0 0;
+      position: relative;
+      z-index: 1;
+    }
+    .mode-home main {
+      margin-top: -14px;
+    }
+    .mode-detail main,
+    .mode-success main { background: white; }
+
+    .pad { padding: 16px 16px 18px; }
+    .count {
+      margin: 2px 2px 12px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .card {
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: white;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      min-height: 104px;
+      color: inherit;
+      transition: transform var(--fast) var(--ease), box-shadow var(--mid) var(--ease);
+      animation: riseIn var(--slow) var(--ease) both;
+    }
+    .pad > .card:nth-of-type(1) { animation-delay: 40ms; }
+    .pad > .card:nth-of-type(2) { animation-delay: 80ms; }
+    .pad > .card:nth-of-type(3) { animation-delay: 120ms; }
+    .pad > .card:nth-of-type(4) { animation-delay: 160ms; }
+    .pad > .card:nth-of-type(5) { animation-delay: 200ms; }
+    .pad > .card:nth-of-type(6) { animation-delay: 240ms; }
+    .pad > .card:nth-of-type(7) { animation-delay: 280ms; }
+    .pad > .card:nth-of-type(8) { animation-delay: 320ms; }
+    .card:active { transform: scale(0.985); box-shadow: 0 4px 14px rgba(16, 36, 68, 0.1); }
+    .thumb {
+      width: 84px;
+      height: 84px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex: 0 0 84px;
+      align-self: center;
+      position: relative;
+      background: #d5deea;
+    }
+    .thumb img, .hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+    .person-photo img { z-index: 1; }
+    .thumb-fallback {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-align: center;
+      padding: 6px;
+    }
+    .cat-deportes { background: linear-gradient(160deg, #1d6b45, #0e3a28); }
+    .cat-cultura { background: linear-gradient(160deg, #6d2f55, #3a1830); }
+    .cat-talleres { background: linear-gradient(160deg, #0b2558, #163e86); }
+    .cat-carreras { background: linear-gradient(160deg, #8a6230, #4d3818); }
+    .cat-externos { background: linear-gradient(160deg, #245c7a, #12384c); }
+    .tag {
+      display: inline-block;
+      align-self: flex-start;
+      margin: 0;
+      padding: 0 0 0 7px;
+      border: 0;
+      border-left: 2px solid var(--gold);
+      border-radius: 0;
+      background: transparent;
+      color: var(--gold-deep);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+    .detail > .tag { margin-bottom: 8px; }
+    .facts {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .facts li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .facts li span.label {
+      min-width: 52px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding-top: 2px;
+    }
+    .facts li svg { width: 18px; height: 18px; flex: 0 0 18px; margin-top: 1px; color: var(--gold-deep); }
+    .card-body {
+      min-width: 0;
+      flex: 1;
+      height: 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 4px;
+      align-self: center;
+      padding: 0;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 1;
+      overflow: hidden;
+    }
+    .card-status {
+      margin-top: auto;
+      min-height: 14px;
+      display: flex;
+      align-items: center;
+    }
+    .card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .card-meta-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .card-body .meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #314156;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .card-body .meta svg {
+      width: 13px;
+      height: 13px;
+      flex: 0 0 13px;
+      margin: 0;
+      color: var(--gold-deep);
+    }
+    .meta {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      color: #314156;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .meta svg { width: 14px; height: 14px; flex: 0 0 14px; margin-top: 1px; color: var(--gold-deep); }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      margin: 0;
+      background: transparent;
+      color: var(--warn-ink);
+      border: 0;
+      border-radius: 0;
+      padding: 0;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .pill.ok { background: transparent; color: #147a42; }
+    .pill::before {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      margin-right: 6px;
+      border-radius: 1px;
+      background: currentColor;
+    }
+
+    .hero {
+      margin: 14px 16px 0;
+      height: 188px;
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      background: #d5deea;
+      flex-shrink: 0;
+      animation: fadeSoft var(--slow) var(--ease) both;
+    }
+    .hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+    .detail { padding: 16px 16px 8px; }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 26px;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+    .meta.big { font-size: 14.5px; margin-bottom: 8px; color: var(--ink); }
+    .meta.big svg { width: 18px; height: 18px; }
+    h2 { margin: 18px 0 6px; font-size: 16px; }
+    .about { margin: 0; color: #314156; line-height: 1.45; font-size: 14.5px; }
+    .person {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .person-photo {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      overflow: hidden;
+      position: relative;
+      background: var(--navy);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .person-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .person strong { display: block; font-size: 15px; }
+    .person p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+    .cups { margin: 4px 0 0; font-size: 15px; color: #314156; }
+
+    .banner {
+      margin: 14px 0 0;
+      border-radius: 0;
+      padding: 8px 0 8px 10px;
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1.35;
+      background: transparent;
+      border-left: 2px solid currentColor;
+      animation: riseIn var(--mid) var(--ease) both;
+    }
+    .banner.warn { color: var(--warn-ink); }
+    .banner.ok { color: #147a42; }
+
+    .actionbar {
+      flex-shrink: 0;
+      background: #eef2f7;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border-top: 1px solid var(--line);
+      transition: transform var(--mid) var(--ease), opacity var(--mid) var(--ease);
+    }
+    .actionbar:empty, .actionbar.hide { display: none; }
+    .actionbar .btn {
+      min-height: 44px;
+      padding: 10px 12px;
+      font-size: 14px;
+      border-radius: 0;
+      gap: 0;
+    }
+    .actionbar .btn svg { width: 15px; height: 15px; margin-right: 6px; }
+    .split { display: flex; gap: 0; }
+    .split .btn { flex: 1; }
+    .split .btn + .btn { border-left: 1px solid rgba(255, 255, 255, 0.22); }
+
+    .btn {
+      border: 0;
+      border-radius: 0;
+      min-height: 48px;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      transition: transform var(--fast) var(--ease), filter var(--fast) var(--ease), background var(--mid) var(--ease), opacity var(--fast) var(--ease);
+    }
+    .btn:active:not(:disabled) { transform: scale(0.985); filter: brightness(0.96); }
+    .btn svg { width: 18px; height: 18px; flex: 0 0 18px; }
+    .btn.gold {
+      background: linear-gradient(180deg, #b08a32 0%, #8d6d22 100%);
+      color: white;
+    }
+    .btn.navy { background: var(--navy); color: white; }
+    .btn.ghost {
+      background: white;
+      color: var(--navy);
+      border: 1.5px solid #d5deea;
+    }
+    .btn.full { width: 100%; }
+    .btn:disabled { background: #cfd6e0; color: #5a6678; cursor: not-allowed; }
+    .btn.text {
+      background: transparent;
+      color: var(--navy);
+      min-height: 42px;
+    }
+    .btn:focus-visible, .chip:focus-visible, .segment-btn:focus-visible, .day-chip:focus-visible, .card:focus-visible, .icon-btn:focus-visible, .avatar-btn:focus-visible, .tab:focus-visible, .cal:focus-visible, .notice:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .tabbar {
+      flex-shrink: 0;
+      background: white;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding-bottom: var(--safe-bot);
+      z-index: 2;
+    }
+    .tab {
+      position: relative;
+      border: 0;
+      background: transparent;
+      color: #667588;
+      min-height: 62px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      transition: color var(--mid) var(--ease), transform var(--fast) var(--ease);
+    }
+    .tab:active { transform: scale(0.94); }
+    .tab svg { width: 22px; height: 22px; transition: transform var(--mid) var(--ease); }
+    .tab.active { color: var(--gold-deep); }
+    .tab.active svg { transform: translateY(-1px); }
+    .tab.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 36px;
+      height: 3px;
+      border-radius: 0 0 6px 6px;
+      background: var(--gold);
+      animation: tabMark var(--mid) var(--ease) both;
+    }
+    .bell-wrap { position: relative; display: grid; }
+    .dot {
+      position: absolute;
+      top: -2px;
+      right: -3px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 1.5px solid white;
+    }
+
+    .empty {
+      background: white;
+      border-radius: 18px;
+      padding: 28px 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .empty h2 { margin-top: 0; }
+    .empty p { color: #314156; line-height: 1.45; margin: 0 0 16px; }
+    .empty .btn { border-radius: 12px; }
+
+    .success { padding: 22px 16px 24px; text-align: center; }
+    .success .facts,
+    .success .info-box,
+    .success .about { text-align: left; }
+    .success .info-box { margin-left: 0; margin-right: 0; }
+    .check {
+      width: 84px;
+      height: 84px;
+      margin: 6px auto 14px;
+      border-radius: 50%;
+      background: var(--green);
+      color: white;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 24px rgba(30, 157, 87, 0.28);
+      animation: popIn var(--slow) var(--ease) both;
+    }
+    .check svg { width: 42px; height: 42px; }
+    .kicker {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .success h1 { font-size: 24px; margin-top: 10px; }
+    .when {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    .block-title {
+      text-align: left;
+      margin: 22px 0 10px;
+      font-size: 20px;
+    }
+    .cal-card {
+      text-align: left;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .cal-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .cal-head svg { width: 22px; height: 22px; flex: 0 0 22px; }
+    .cals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .cal {
+      border: 0;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      min-height: 78px;
+      min-width: 44px;
+    }
+    .cal-ico {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 800;
+    }
+    .gcal { background: #fff; border: 1px solid var(--line); color: var(--navy); }
+    .outlook { background: #0a5bd3; }
+    .apple { background: #c53434; }
+    .note { text-align: left; color: #314156; font-size: 14px; margin: 12px 0 0; }
+    .share-row { display: flex; gap: 8px; margin-top: 14px; }
+    .share-row .btn { flex: 1; }
+
+    .page-title { margin: 4px 0 14px; font-size: 24px; }
+    .notice {
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: white;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 14px;
+      margin-bottom: 10px;
+      color: inherit;
+      transition: transform var(--fast) var(--ease), box-shadow var(--mid) var(--ease);
+      animation: riseIn var(--slow) var(--ease) both;
+    }
+    .notice:active { transform: scale(0.99); }
+    .notice strong { display: block; margin-bottom: 4px; font-size: 14px; }
+    .notice p { margin: 0; color: #314156; line-height: 1.4; font-size: 14px; }
+    .notice.unread { box-shadow: inset 3px 0 0 var(--gold), var(--shadow); }
+
+    .profile-head { text-align: center; padding: 8px 8px 4px; }
+    .big-avatar {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: white;
+      display: grid;
+      place-items: center;
+    }
+    .big-avatar svg { width: 38px; height: 38px; }
+    .profile-head h1 { font-size: 22px; margin-bottom: 4px; }
+    .profile-head p { margin: 0; color: var(--muted); }
+    .interest-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; }
+
+    #overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 18, 36, 0.48);
+      z-index: 5;
+      display: flex;
+      align-items: flex-end;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--mid) var(--ease);
+    }
+    #overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .panel {
+      width: 100%;
+      background: white;
+      border-radius: 22px 22px 0 0;
+      padding: 10px 16px calc(16px + var(--safe-bot));
+      box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.15);
+      transform: translateY(18px);
+      transition: transform var(--slow) var(--ease);
+    }
+    #overlay.open .panel { transform: translateY(0); }
+    .success .btn { border-radius: 12px; }
+    .success .share-row .btn { flex: 1; }
+    .success .share-row .btn svg { margin-right: 8px; }
+    .hint {
+      margin: 0 2px 12px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .grab {
+      width: 42px;
+      height: 4px;
+      border-radius: 99px;
+      background: #d5deea;
+      margin: 4px auto 12px;
+    }
+    .panel h2 { margin: 0 0 6px; font-size: 20px; }
+    .panel p { margin: 0 0 8px; color: #314156; line-height: 1.4; }
+    .panel .btn { width: 100%; margin-top: 8px; border-radius: 12px; min-height: 48px; }
+
+    #toast {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: var(--toast-top, 64px);
+      width: 100%;
+      z-index: 8;
+      background: var(--navy);
+      color: white;
+      border: 1px solid #fff;
+      border-radius: 0;
+      padding: 12px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1.35;
+      box-shadow: 0 10px 28px rgba(10, 24, 48, 0.18);
+      transform: translateY(-12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform var(--slow) var(--ease), opacity var(--mid) var(--ease), top var(--mid) var(--ease);
+    }
+    #toast.show {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @keyframes screenIn {
+      from { transform: translateY(8px); }
+      to { transform: translateY(0); }
+    }
+    @keyframes riseIn {
+      from { opacity: 0.35; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeSoft {
+      from { opacity: 0.55; transform: scale(1.02); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.7); }
+      70% { opacity: 1; transform: scale(1.06); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes tabMark {
+      from { width: 0; opacity: 0; }
+      to { width: 36px; opacity: 1; }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    @media (max-width: 640px) {
+      body { background: white; overflow: hidden; }
+      .stage { padding: 0; height: 100dvh; justify-content: stretch; }
+      .stage-label { display: none; }
+      .phone {
+        width: 100%;
+        height: 100dvh;
+        max-height: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <p class="stage-label">Prototipo navegable Interaccion Humano Computador<span>Enfoque Movil-First</span></p>
+    <div class="phone mode-home" id="app">
+      <header id="header" role="banner"></header>
+      <main id="main" role="main" tabindex="-1"></main>
+      <div id="actionbar" aria-label="Acciones del evento"></div>
+      <nav class="tabbar" id="tabbar" aria-label="Navegación principal"></nav>
+      <div id="overlay" aria-hidden="true"></div>
+      <div id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+  <noscript>Activa JavaScript para recorrer el prototipo.</noscript>
+
+  <script>
+    const categorias = ["Todos", "Deportes", "Cultura", "Talleres", "Carreras", "Externos"];
+
+    const eventos = [
+      {
+        id: "futbol",
+        orden: 1,
+        titulo: "Torneo Interfacultades de Fútbol",
+        categoria: "Deportes",
+        iso: "2026-12-12T18:00:00",
+        lugar: "Cancha sintética",
+        campus: "Campus Alameda",
+        duracion: "3 horas",
+        sobre: "Sobre este torneo",
+        texto: "Encuentro deportivo entre facultades para jugar y alentar en un mismo lugar. Habrá partidos cortos, planilla de equipos y zona de hinchada.",
+        programa: ["Inscripción de equipos a las 17:30 en el acceso de la cancha", "Partidos de 20 minutos por lado", "Premiación breve al cierre"],
+        puntoEncuentro: "Acceso sur de la cancha sintética, junto a los camarines",
+        contacto: "Prof. Diego Rojas",
+        contactoCanal: "WhatsApp coordinación deportiva o mesa de acreditación",
+        facilitador: "Prof. Diego Rojas",
+        rol: "Coordinación deportiva",
+        iniciales: "DR",
+        foto: "/img/diego.jpg",
+        imagen: "/img/futbol.jpg",
+        cupos: 22,
+        total: 40,
+        codigo: "FUTBOL12"
+      },
+      {
+        id: "orquesta",
+        orden: 2,
+        titulo: "Concierto de la Orquesta Mayor",
+        categoria: "Cultura",
+        iso: "2026-12-13T13:00:00",
+        lugar: "Sala Orquesta Mayor",
+        campus: "Campus Alameda",
+        duracion: "2 horas",
+        sobre: "Sobre este concierto",
+        texto: "Presentación abierta de la Orquesta Mayor. Escucharás el repertorio completo y podrás conversar con quienes participan al final.",
+        programa: ["Obertura de Mozart", "Suite de cine latinoamericano", "Cierre con arreglo coral de Violeta Parra", "Preguntas breves con la dirección al terminar"],
+        puntoEncuentro: "Hall de la Sala Orquesta, primer piso del edificio cultural",
+        contacto: "Prof. Laura Muñoz",
+        contactoCanal: "Mesa de recepción cultural o correo cultura@umayor.cl",
+        facilitador: "Prof. Laura Muñoz",
+        rol: "Dirección de cultura",
+        iniciales: "LM",
+        foto: "/img/laura.jpg",
+        imagen: "/img/orquesta.jpg",
+        cupos: 30,
+        total: 80,
+        codigo: "ORQUESTA13"
+      },
+      {
+        id: "lider",
+        orden: 3,
+        titulo: "Taller de Liderazgo Efectivo",
+        categoria: "Talleres",
+        iso: "2026-12-18T12:00:00",
+        lugar: "Sala 304, Edificio A",
+        campus: "Campus Alameda",
+        duracion: "2 horas",
+        sobre: "Sobre este taller",
+        texto: "Taller práctico para liderar equipos, dar feedback y resolver conflictos en proyectos universitarios.",
+        programa: ["Diagnóstico rápido de estilos de liderazgo", "Dinámica de toma de decisiones en equipo", "Caso aplicado a proyectos estudiantiles", "Plan personal de 3 acciones"],
+        puntoEncuentro: "Puerta de la Sala 304, Edificio A, segundo piso",
+        contacto: "Prof. Ana Martínez",
+        contactoCanal: "Recepción del taller o correo ana.martinez@umayor.cl",
+        facilitador: "Prof. Ana Martínez",
+        rol: "Facilitadora del taller",
+        iniciales: "AM",
+        foto: "/img/ana.jpg",
+        imagen: "/img/lider.jpg",
+        cupos: 15,
+        total: 50,
+        codigo: "LIDER18"
+      },
+      {
+        id: "tallerfut",
+        orden: 4,
+        titulo: "Taller Interfacultades de Fútbol",
+        categoria: "Deportes",
+        iso: "2026-12-11T16:00:00",
+        lugar: "Gimnasio central",
+        campus: "Campus Alameda",
+        duracion: "2 horas",
+        sobre: "Sobre este taller",
+        texto: "Práctica guiada de técnica y juego reducido para llegar mejor preparado al torneo interfacultades.",
+        programa: ["Calentamiento y movilidad", "Circuitos de pases y control", "Juego reducido 5 contra 5", "Cierre con tips de recuperación"],
+        puntoEncuentro: "Acceso del gimnasio central, frente a la recepción deportiva",
+        contacto: "Prof. Mateo Silva",
+        contactoCanal: "Recepción deportiva o mesa del gimnasio",
+        facilitador: "Prof. Mateo Silva",
+        rol: "Preparador deportivo",
+        iniciales: "MS",
+        foto: "/img/mateo.jpg",
+        imagen: "/img/tallerfut.jpg",
+        cupos: 18,
+        total: 30,
+        codigo: "TALLER11"
+      },
+      {
+        id: "oratoria",
+        orden: 5,
+        titulo: "Taller de Oratoria",
+        categoria: "Talleres",
+        iso: "2026-12-10T15:00:00",
+        lugar: "Sala 210, Edificio B",
+        campus: "Campus Alameda",
+        duracion: "1 hora",
+        sobre: "Sobre este taller",
+        texto: "Práctica breve para presentar ideas con claridad. Ideal si tienes una exposición próximamente.",
+        programa: ["Estructura de un pitch de 60 segundos", "Ejercicios de voz y pausas", "Rondas de práctica con feedback"],
+        puntoEncuentro: "Puerta de la Sala 210, Edificio B",
+        contacto: "Prof. Elena Vargas",
+        contactoCanal: "Mesa del taller o correo elena.vargas@umayor.cl",
+        facilitador: "Prof. Elena Vargas",
+        rol: "Facilitadora del taller",
+        iniciales: "EV",
+        foto: "/img/elena.jpg",
+        imagen: "/img/oratoria.jpg",
+        cupos: 12,
+        total: 25,
+        codigo: "ORATORIA10"
+      },
+      {
+        id: "carreras",
+        orden: 6,
+        titulo: "Encuentro de Carreras de Ingeniería",
+        categoria: "Carreras",
+        iso: "2026-12-15T17:00:00",
+        lugar: "Auditorio principal",
+        campus: "Campus Alameda",
+        duracion: "1 hora",
+        sobre: "Sobre este encuentro",
+        texto: "Charla entre carreras de ingeniería para conocer proyectos, ferias y espacios de colaboración.",
+        programa: ["Presentación de clubs y proyectos", "Ronda de networking breve", "Cierre con calendario de próximos hitos"],
+        puntoEncuentro: "Foyer del auditorio principal, acceso por hall central",
+        contacto: "Prof. Camila Torres",
+        contactoCanal: "Mesa de vinculación en el foyer",
+        facilitador: "Prof. Camila Torres",
+        rol: "Vinculación estudiantil",
+        iniciales: "CT",
+        foto: "/img/camila.jpg",
+        imagen: "/img/carreras.jpg",
+        cupos: 40,
+        total: 100,
+        codigo: "CARRERAS15"
+      },
+      {
+        id: "copa",
+        orden: 7,
+        titulo: "Copa Interna de Fútbol",
+        categoria: "Deportes",
+        iso: "2026-12-16T19:00:00",
+        lugar: "Cancha sintética",
+        campus: "Campus Alameda",
+        duracion: "2 horas",
+        sobre: "Sobre esta copa",
+        texto: "Partidos cortos en la cancha de la universidad. Los cupos de esta fecha ya se completaron.",
+        programa: ["Llave de partidos cortos", "Rotación de equipos", "Cierre con reconocimiento interno"],
+        puntoEncuentro: "Acceso sur de la cancha sintética",
+        contacto: "Prof. Andrés Palma",
+        contactoCanal: "Coordinación deportiva",
+        facilitador: "Prof. Andrés Palma",
+        rol: "Coordinación deportiva",
+        iniciales: "AP",
+        foto: "/img/andres.jpg",
+        imagen: "/img/copa.jpg",
+        cupos: 0,
+        total: 16,
+        codigo: "COPA16"
+      },
+      {
+        id: "charla",
+        orden: 8,
+        titulo: "Charla de Innovación Abierta",
+        categoria: "Cultura",
+        iso: "2026-10-20T15:00:00",
+        lugar: "Auditorio principal",
+        campus: "Campus Alameda",
+        duracion: "1 hora",
+        sobre: "Sobre esta charla",
+        texto: "Conversación sobre proyectos abiertos y vínculos con otras universidades. Esta fecha ya terminó.",
+        programa: ["Panel de innovación abierta", "Casos interuniversitarios", "Ronda de preguntas"],
+        puntoEncuentro: "Foyer del auditorio principal",
+        contacto: "Prof. Laura Muñoz",
+        contactoCanal: "Dirección de cultura",
+        facilitador: "Prof. Laura Muñoz",
+        rol: "Dirección de cultura",
+        iniciales: "LM",
+        foto: "/img/laura.jpg",
+        imagen: "/img/charla.jpg",
+        cupos: 10,
+        total: 40,
+        codigo: "CHARLA20"
+      }
+    ];
+
+    const avisos = [
+      { id: "n1", eventoId: "lider", titulo: "Dato concreto", texto: "Viernes 18 de diciembre a las 12:00. Taller de Liderazgo Efectivo. Sala 304, Edificio A · Campus Alameda." },
+      { id: "n2", eventoId: "futbol", titulo: "Recordatorio", texto: "Viernes 12 de diciembre a las 18:00. Torneo Interfacultades de Fútbol. Cancha sintética · Campus Alameda." },
+      { id: "n3", eventoId: "orquesta", titulo: "Actividad cultural", texto: "Domingo 13 de diciembre a las 13:00. Concierto de la Orquesta Mayor. Sala Orquesta Mayor · Campus Alameda." },
+      { id: "n4", eventoId: null, titulo: "Cómo decidir rápido", texto: "Filtra por día y mira fecha, hora, sala y campus en una sola pantalla." }
+    ];
+
+    const meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+    const dias = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+    const estado = {
+      pantalla: "home",
+      volverA: "home",
+      categoria: "Todos",
+      consulta: "",
+      eventoId: "lider",
+      sheet: null,
+      filtroEstado: "disponibles",
+      filtroDia: "todos"
+    };
+
+    const claves = {
+      inscripciones: "mayor-inscripciones",
+      leidas: "mayor-leidas"
+    };
+
+    function leerLista(clave) {
+      try {
+        const valor = JSON.parse(localStorage.getItem(clave) || "[]");
+        return Array.isArray(valor) ? valor : [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    let inscripciones = leerLista(claves.inscripciones);
+    let leidas = leerLista(claves.leidas);
+
+    function guardar() {
+      localStorage.setItem(claves.inscripciones, JSON.stringify(inscripciones));
+      localStorage.setItem(claves.leidas, JSON.stringify(leidas));
+    }
+
+    function esc(texto) {
+      return String(texto)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function normalizar(texto) {
+      return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    }
+
+    function eventoActual() {
+      return eventos.find((item) => item.id === estado.eventoId) || eventos[0];
+    }
+
+    function inscrito(id) {
+      return inscripciones.includes(id);
+    }
+
+    function yaPaso(evento) {
+      return new Date(evento.iso).getTime() < Date.now();
+    }
+
+    function restantes(evento) {
+      const usados = inscrito(evento.id) ? 1 : 0;
+      return Math.max(0, evento.cupos - usados);
+    }
+
+    function puedeInscribir(evento) {
+      return !yaPaso(evento) && restantes(evento) > 0 && !inscrito(evento.id);
+    }
+
+    function fechaDe(evento) {
+      const fecha = new Date(evento.iso);
+      const dia = fecha.getDate();
+      const mes = meses[fecha.getMonth()];
+      const anio = fecha.getFullYear();
+      const hora = String(fecha.getHours()).padStart(2, "0");
+      const minuto = String(fecha.getMinutes()).padStart(2, "0");
+      const semana = dias[fecha.getDay()];
+      return {
+        completa: semana + " " + dia + " de " + mes + " " + anio,
+        hora: hora + ":" + minuto,
+        linea: semana + " " + dia + " de " + mes + " " + anio + " a las " + hora + ":" + minuto,
+        corta: semana + " " + dia + " de " + mes + " a las " + hora + ":" + minuto
+      };
+    }
+
+    function lugarCompleto(evento) {
+      return evento.lugar + " · " + evento.campus;
+    }
+
+    function disponible(evento) {
+      return !yaPaso(evento) && restantes(evento) > 0;
+    }
+
+    function estadoDisponibilidad(evento) {
+      if (yaPaso(evento)) return "Este evento ya finalizó. La inscripción no está disponible.";
+      if (restantes(evento) === 0 && !inscrito(evento.id)) return "Los cupos se agotaron. La inscripción no está disponible.";
+      return "";
+    }
+
+    function inicioDia(fecha) {
+      const d = new Date(fecha);
+      d.setHours(0, 0, 0, 0);
+      return d.getTime();
+    }
+
+    function finSemana(fecha) {
+      const d = new Date(fecha);
+      const dia = d.getDay();
+      const hastaDomingo = 7 - dia;
+      d.setDate(d.getDate() + hastaDomingo);
+      d.setHours(23, 59, 59, 999);
+      return d.getTime();
+    }
+
+    function coincideDia(evento) {
+      if (estado.filtroDia === "todos") return true;
+      const fecha = new Date(evento.iso);
+      const hoy = new Date();
+      if (estado.filtroDia === "hoy") return inicioDia(fecha) === inicioDia(hoy);
+      if (estado.filtroDia === "semana") {
+        return fecha.getTime() >= inicioDia(hoy) && fecha.getTime() <= finSemana(hoy);
+      }
+      return true;
+    }
+
+    function listaVisible() {
+      const consulta = normalizar(estado.consulta.trim());
+      return eventos
+        .filter((evento) => estado.categoria === "Todos" || evento.categoria === estado.categoria)
+        .filter((evento) => {
+          if (estado.filtroEstado === "todas") return true;
+          if (estado.filtroEstado === "historial") return !disponible(evento);
+          return disponible(evento) || inscrito(evento.id);
+        })
+        .filter((evento) => coincideDia(evento))
+        .filter((evento) => {
+          if (!consulta) return true;
+          const bolsa = normalizar(
+            evento.titulo + " " + evento.lugar + " " + evento.campus + " " + evento.texto + " " +
+            (evento.programa || []).join(" ") + " " + evento.categoria
+          );
+          return bolsa.includes(consulta);
+        })
+        .sort((a, b) => new Date(a.iso).getTime() - new Date(b.iso).getTime());
+    }
+
+    function slugCategoria(categoria) {
+      return "cat-" + normalizar(categoria);
+    }
+
+    function iconoCalendario() {
+      return '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+    }
+
+    function iconoPin() {
+      return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+    }
+
+    function iconoBuscar() {
+      return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16.5 20 20.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+    }
+
+    function iconoCasa() {
+      return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-5.2v-6.2H10.2V21H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+    }
+
+    function iconoCampana() {
+      return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.2 1.8H4.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 19a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+    }
+
+    function iconoPersona() {
+      return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 19.2c1.4-3 3.6-4.4 6.5-4.4s5.1 1.4 6.5 4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+    }
+
+    function iconoAtras() {
+      return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    }
+
+    function iconoCheck() {
+      return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9.2 17 19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    }
+
+    function iconoCompartir() {
+      return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="7" r="2.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="17" r="2.1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m8 11 7-3M8 13l7 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+    }
+
+    function escudo() {
+      return '<img src="/img/logo-mayor.png" alt="" width="34" height="40">';
+    }
+
+    function marca() {
+      return '<div class="brand">' + escudo() + '<div class="brand-name"><small>UNIVERSIDAD</small><strong>MAYOR</strong><em>Eventos</em></div></div>';
+    }
+
+    function hayNoLeidas() {
+      return avisos.some((aviso) => !leidas.includes(aviso.id));
+    }
+
+    function pintarCabecera() {
+      const detalle = estado.pantalla === "detail";
+      const inicio = estado.pantalla === "home";
+      let html = '<div class="topbar">';
+      if (detalle) {
+        html += '<button class="icon-btn" type="button" data-action="atras" aria-label="Volver">' + iconoAtras() + "</button>";
+      }
+      html += marca();
+      html += '<div class="spacer"></div>';
+      html += '<button class="avatar-btn" type="button" data-action="ir" data-destino="profile" aria-label="Ir al perfil">' + iconoPersona() + "</button>";
+      html += "</div>";
+      if (inicio) {
+        html += '<label class="search"><span class="sr-only">Buscar actividades</span>' + iconoBuscar() + '<input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Buscar eventos, talleres, deportes" value="' + esc(estado.consulta) + '"></label>';
+        html += '<div class="chips" role="tablist" aria-label="Categorías">';
+        categorias.forEach((categoria) => {
+          const activa = categoria === estado.categoria ? " active" : "";
+          const pressed = categoria === estado.categoria ? "true" : "false";
+          html += '<button class="chip' + activa + '" type="button" data-action="categoria" data-cat="' + esc(categoria) + '" aria-pressed="' + pressed + '">' + esc(categoria) + "</button>";
+        });
+        html += "</div>";
+      }
+      document.getElementById("header").innerHTML = html;
+      const campo = document.getElementById("q");
+      if (campo) {
+        campo.addEventListener("input", () => {
+          estado.consulta = campo.value;
+          pintarPrincipal();
+        });
+      }
+    }
+
+    function htmlImagen(evento, clase) {
+      return '<div class="' + clase + " " + slugCategoria(evento.categoria) + '"><img alt="" src="' + esc(evento.imagen) + '" onerror="this.remove()"></div>';
+    }
+
+    function htmlTarjeta(evento) {
+      const fecha = fechaDe(evento);
+      let marcaEstado = "";
+      if (yaPaso(evento)) marcaEstado = '<span class="pill">Finalizado</span>';
+      else if (restantes(evento) === 0) marcaEstado = '<span class="pill">Sin cupos</span>';
+      else if (inscrito(evento.id)) marcaEstado = '<span class="pill ok">Inscrito</span>';
+      const etiqueta = esc(evento.titulo) + ". " + esc(fecha.corta) + ". " + esc(lugarCompleto(evento)) + ". Categoría " + esc(evento.categoria) + ".";
+      return '<button class="card" type="button" data-action="abrir" data-id="' + esc(evento.id) + '" aria-label="' + etiqueta + '">' +
+        htmlImagen(evento, "thumb") +
+        '<span class="card-body">' +
+        '<span class="card-top"><span class="tag">' + esc(evento.categoria) + '</span><span class="card-title">' + esc(evento.titulo) + "</span></span>" +
+        '<span class="card-meta-block">' +
+        '<span class="meta">' + iconoCalendario() + "<span>" + esc(fecha.corta) + "</span></span>" +
+        '<span class="meta">' + iconoPin() + "<span>" + esc(lugarCompleto(evento)) + "</span></span>" +
+        "</span>" +
+        '<span class="card-status">' + marcaEstado + "</span>" +
+        "</span></button>";
+    }
+
+    function vistaInicio() {
+      const visibles = listaVisible();
+      let html = '<div class="pad"><h1 class="sr-only">Inicio</h1>';
+      html += '<div class="filters">';
+      html += '<div class="segment" role="group" aria-label="Filtrar por disponibilidad">';
+      [
+        ["disponibles", "Inscripción abierta", "Mostrar solo actividades con inscripción abierta"],
+        ["historial", "Finalizadas", "Mostrar actividades finalizadas o sin cupo"]
+      ].forEach((item) => {
+        const activa = item[0] === estado.filtroEstado ? " active" : "";
+        const pressed = item[0] === estado.filtroEstado ? "true" : "false";
+        html += '<button class="segment-btn' + activa + '" type="button" data-action="filtro-estado" data-estado="' + item[0] + '" aria-pressed="' + pressed + '" aria-label="' + esc(item[2]) + '">' + item[1] + "</button>";
+      });
+      html += "</div>";
+      html += '<div class="day-scroll" role="group" aria-label="Filtrar por día">';
+      [
+        ["todos", "Cualquier día"],
+        ["hoy", "Hoy"],
+        ["semana", "Esta semana"]
+      ].forEach((item) => {
+        const activa = item[0] === estado.filtroDia ? " active" : "";
+        const pressed = item[0] === estado.filtroDia ? "true" : "false";
+        html += '<button class="day-chip' + activa + '" type="button" data-action="filtro-dia" data-dia="' + item[0] + '" aria-pressed="' + pressed + '">' + item[1] + "</button>";
+      });
+      html += "</div></div>";
+      if (!visibles.length) {
+        const porTexto = estado.consulta.trim().length > 0;
+        html += '<div class="empty" role="status"><h2>Sin actividades</h2>';
+        if (porTexto) {
+          html += "<p>No hay actividades para esta búsqueda. Prueba con otra palabra o cambia el filtro.</p>";
+          html += '<button class="btn navy full" type="button" data-action="limpiar">Limpiar búsqueda</button>';
+        } else if (estado.filtroEstado === "disponibles") {
+          html += "<p>No hay actividades con inscripción abierta para este filtro. Revisa las finalizadas o cambia el día.</p>";
+          html += '<button class="btn navy full" type="button" data-action="ver-historial">Ver finalizadas</button>';
+        } else {
+          html += "<p>No hay actividades con este filtro. Prueba otro día o categoría.</p>";
+          html += '<button class="btn navy full" type="button" data-action="ver-todos">Limpiar filtros</button>';
+        }
+        html += "</div></div>";
+        return html;
+      }
+      const palabra = visibles.length === 1 ? "1 actividad" : visibles.length + " actividades";
+      let detalle = palabra;
+      if (estado.filtroEstado === "disponibles") detalle += " disponibles";
+      if (estado.filtroEstado === "historial") detalle += " pasadas";
+      if (estado.filtroDia === "hoy") detalle += " para hoy";
+      if (estado.filtroDia === "semana") detalle += " esta semana";
+      if (estado.categoria !== "Todos") detalle += " en " + estado.categoria;
+      html += '<p class="count" aria-live="polite">' + esc(detalle) + "</p>";
+      visibles.forEach((evento) => { html += htmlTarjeta(evento); });
+      html += "</div>";
+      return html;
+    }
+
+    function htmlPrograma(evento) {
+      if (!evento.programa || !evento.programa.length) return "";
+      let html = "<h2>Qué incluye</h2><ul class=\"programa\">";
+      evento.programa.forEach((item) => {
+        html += "<li>" + esc(item) + "</li>";
+      });
+      html += "</ul>";
+      return html;
+    }
+
+    function vistaDetalle() {
+      const evento = eventoActual();
+      const fecha = fechaDe(evento);
+      const queda = restantes(evento);
+      let aviso = "";
+      const bloqueo = estadoDisponibilidad(evento);
+      if (bloqueo) aviso = '<div class="banner warn" role="status">' + esc(bloqueo) + "</div>";
+      else if (inscrito(evento.id)) aviso = '<div class="banner ok" role="status">Ya estás inscrito en esta actividad.</div>';
+
+      return '' +
+        '<article class="detail"><p class="tag">' + esc(evento.categoria) + "</p>" +
+        "<h1>" + esc(evento.titulo) + "</h1>" +
+        aviso +
+        '<ul class="facts" aria-label="Datos clave del evento">' +
+        "<li><span class=\"label\">Fecha</span>" + iconoCalendario() + "<span>" + esc(fecha.completa) + "</span></li>" +
+        "<li><span class=\"label\">Hora</span>" + iconoCalendario() + "<span>" + esc(fecha.hora) + "</span></li>" +
+        "<li><span class=\"label\">Sala</span>" + iconoPin() + "<span>" + esc(evento.lugar) + "</span></li>" +
+        "<li><span class=\"label\">Campus</span>" + iconoPin() + "<span>" + esc(evento.campus) + "</span></li>" +
+        "</ul></article>" +
+        htmlImagen(evento, "hero") +
+        '<article class="detail">' +
+        "<h2>" + esc(evento.sobre) + "</h2>" +
+        '<p class="about">' + esc(evento.texto) + "</p>" +
+        '<p class="about">Duración estimada: ' + esc(evento.duracion) + ". Así puedes compararla con tus pruebas y trabajos.</p>" +
+        htmlPrograma(evento) +
+        "<h2>Facilitador</h2>" +
+        '<div class="person"><div class="person-photo"><span>' + esc(evento.iniciales) + '</span><img alt="" src="' + esc(evento.foto) + '" onerror="this.remove()"></div><div><strong>' + esc(evento.facilitador) + "</strong><p>" + esc(evento.rol) + "</p></div></div>" +
+        "<h2>Capacidad y disponibilidad</h2>" +
+        '<p class="cups">Cupos restantes: ' + queda + " de " + evento.total + "</p></article>";
+    }
+
+    function vistaExito() {
+      const evento = eventoActual();
+      const fecha = fechaDe(evento);
+      return '<div class="success"><div class="check" aria-hidden="true">' + iconoCheck() + "</div>" +
+        '<p class="kicker" role="status">Inscripción confirmada</p>' +
+        "<h1>" + esc(evento.titulo) + "</h1>" +
+        '<p class="about">Tu cupo quedó reservado. Guarda estos datos para el día de la actividad.</p>' +
+        '<ul class="facts" aria-label="Resumen del evento inscrito">' +
+        "<li><span class=\"label\">Fecha</span>" + iconoCalendario() + "<span>" + esc(fecha.completa) + "</span></li>" +
+        "<li><span class=\"label\">Hora</span>" + iconoCalendario() + "<span>" + esc(fecha.hora) + "</span></li>" +
+        "<li><span class=\"label\">Sala</span>" + iconoPin() + "<span>" + esc(evento.lugar) + "</span></li>" +
+        "<li><span class=\"label\">Campus</span>" + iconoPin() + "<span>" + esc(evento.campus) + "</span></li>" +
+        "</ul>" +
+        '<div class="info-box">' +
+        "<h3>Logística del día</h3>" +
+        "<p><strong>Punto de encuentro:</strong> " + esc(evento.puntoEncuentro) + "</p>" +
+        "<p><strong>Coordinador:</strong> " + esc(evento.contacto) + "</p>" +
+        "<p><strong>Cómo ubicarlos:</strong> " + esc(evento.contactoCanal) + "</p>" +
+        "<p><strong>Código de acceso:</strong> " + esc(evento.codigo) + "</p>" +
+        "</div>" +
+        '<h2 class="block-title">Organiza tu tiempo</h2>' +
+        '<div class="cal-card"><div class="cal-head">' + iconoCalendario() + "<span>Añadir a Calendario</span></div>" +
+        '<div class="cals">' +
+        botonCalendario("Google Calendar", "gcal", "31") +
+        botonCalendario("Outlook", "outlook", "Out") +
+        botonCalendario("Apple Calendar", "apple", "14") +
+        "</div>" +
+        '<p class="note">Te enviaremos un recordatorio 2 horas antes para no olvidar la actividad.</p></div>' +
+        '<div class="share-row"><button class="btn gold full" type="button" data-action="compartir">' + iconoCompartir() + "Compartir</button></div>" +
+        '<button class="btn navy full" type="button" data-action="ir" data-destino="mine" style="margin-top:12px">Ver Mis Eventos</button>' +
+        '<button class="btn ghost full" type="button" data-action="pedir-cancelar">Cancelar inscripción</button>' +
+        '<button class="btn text full" type="button" data-action="ir" data-destino="detail">Volver al Detalle</button></div>';
+    }
+
+    function botonCalendario(nombre, clase, signo) {
+      return '<button class="cal" type="button" data-action="elegir-cal" data-cal="' + esc(nombre) + '"><span class="cal-ico ' + clase + '">' + esc(signo) + "</span>" + esc(nombre) + "</button>";
+    }
+
+    function vistaMios() {
+      const mios = eventos.filter((evento) => inscrito(evento.id)).sort((a, b) => a.orden - b.orden);
+      let html = '<div class="pad"><h1 class="page-title">Mis Eventos</h1>';
+      if (!mios.length) {
+        html += '<div class="empty"><h2>Sin inscripciones</h2><p>Todavía no tienes inscripciones. Cuando confirmes una actividad, aparecerá aquí con su fecha y su lugar.</p><button class="btn navy full" type="button" data-action="ir" data-destino="home">Explorar actividades</button></div>';
+      } else {
+        mios.forEach((evento) => { html += htmlTarjeta(evento); });
+      }
+      html += "</div>";
+      return html;
+    }
+
+    function vistaAvisos() {
+      const pendientes = avisos.filter((aviso) => !leidas.includes(aviso.id));
+      let html = '<div class="pad"><h1 class="page-title">Notificaciones</h1>';
+      html += '<p class="hint">Avisos concretos con fecha, hora, lugar y campus.</p>';
+      if (!pendientes.length) {
+        html += '<div class="empty" role="status"><h2>No hay avisos pendientes</h2><p>Las notificaciones leídas salieron de esta lista.</p></div>';
+        return html + "</div>";
+      }
+      html += '<button class="btn ghost full" type="button" data-action="marcar-leidas" style="border-radius:12px">Marcar como leídas</button><div style="height:12px"></div>';
+      pendientes.forEach((aviso) => {
+        html += '<button class="notice unread" type="button" data-action="aviso" data-id="' + esc(aviso.id) + '"><strong>' + esc(aviso.titulo) + "</strong><p>" + esc(aviso.texto) + "</p></button>";
+      });
+      html += "</div>";
+      return html;
+    }
+
+    function vistaPerfil() {
+      let html = '<div class="pad"><div class="profile-head"><div class="big-avatar">' + iconoPersona() + "</div><h1>Estudiante de Mayor</h1><p>Comunidad Universidad Mayor</p></div>";
+      html += "<h2>Intereses</h2>";
+      html += "<p class=\"about\">Toca una categoría para ver esas actividades en Inicio. Sirve cuando no recuerdas el nombre exacto del evento.</p>";
+      html += '<div class="interest-grid">';
+      categorias.filter((categoria) => categoria !== "Todos").forEach((categoria) => {
+        html += '<button class="chip" type="button" data-action="interes" data-cat="' + esc(categoria) + '">' + esc(categoria) + "</button>";
+      });
+      html += "</div>";
+      html += '<div class="empty"><h2>Qué resuelve esta app</h2><p>Muestra solo actividades disponibles, permite filtrar por día, detalla sala y campus, y entrega logística de encuentro después de inscribirte.</p></div></div>';
+      return html;
+    }
+
+    function vistaAcciones() {
+      if (estado.pantalla !== "detail") return "";
+      const evento = eventoActual();
+      if (yaPaso(evento)) {
+        return '<button class="btn full" type="button" disabled aria-disabled="true">Evento finalizado</button>';
+      }
+      if (restantes(evento) === 0 && !inscrito(evento.id)) {
+        return '<button class="btn full" type="button" disabled aria-disabled="true">Cupos agotados</button>' +
+          '<div class="split"><button class="btn navy" type="button" data-action="calendario">Añadir al Calendario</button><button class="btn navy" type="button" data-action="compartir">Compartir</button></div>';
+      }
+      if (inscrito(evento.id)) {
+        return '<button class="btn gold full" type="button" data-action="codigo">Ver código de acceso</button>' +
+          '<button class="btn ghost full" type="button" data-action="pedir-cancelar">Cancelar inscripción</button>' +
+          '<div class="split"><button class="btn navy" type="button" data-action="calendario">Añadir al Calendario</button><button class="btn navy" type="button" data-action="compartir">Compartir</button></div>';
+      }
+      return '<button class="btn gold full" type="button" data-action="inscribir">Asistiré</button>' +
+        '<div class="split"><button class="btn navy" type="button" data-action="calendario">Añadir al Calendario</button><button class="btn navy" type="button" data-action="compartir">Compartir</button></div>';
+    }
+
+    function vistaPestanas() {
+      const pestanas = [
+        ["home", "Inicio", iconoCasa()],
+        ["mine", "Mis Eventos", iconoCalendario()],
+        ["notices", "Notificaciones", iconoCampana()],
+        ["profile", "Perfil", iconoPersona()]
+      ];
+      let activa = estado.pantalla;
+      if (estado.pantalla === "detail") activa = estado.volverA;
+      if (estado.pantalla === "success") activa = "mine";
+      return pestanas.map((item) => {
+        const esActiva = item[0] === activa;
+        const clase = esActiva ? "tab active" : "tab";
+        const current = esActiva ? ' aria-current="page"' : "";
+        let icono = item[2];
+        if (item[0] === "notices" && hayNoLeidas()) {
+          icono = '<span class="bell-wrap">' + item[2] + '<span class="dot"></span></span>';
+        }
+        return '<button class="' + clase + '" type="button" data-action="ir" data-destino="' + item[0] + '" aria-label="' + item[1] + '"' + current + ">" + icono + "<span>" + item[1] + "</span></button>";
+      }).join("");
+    }
+
+    function vistaSheet() {
+      const evento = eventoActual();
+      const fecha = fechaDe(evento);
+      if (estado.sheet === "confirmar") {
+        const bloqueo = estadoDisponibilidad(evento);
+        if (bloqueo || !puedeInscribir(evento)) {
+          return '<div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title"><div class="grab"></div><h2 id="sheet-title">Inscripción no disponible</h2><p>' + esc(bloqueo || "La inscripción no está disponible.") + '</p><button class="btn gold" type="button" data-action="cerrar">Volver al evento</button></div>';
+        }
+        return '<div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title"><div class="grab"></div><h2 id="sheet-title">Confirmar inscripción</h2><p>' + esc(evento.titulo) + "</p><p>" + esc(fecha.linea) + "</p><p>" + esc(lugarCompleto(evento)) + '</p><button class="btn gold" type="button" data-action="confirmar">Confirmar registro</button><button class="btn ghost" type="button" data-action="cerrar">Volver</button></div>';
+      }
+      if (estado.sheet === "calendario") {
+        return '<div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title"><div class="grab"></div><h2 id="sheet-title">Añadir a Calendario</h2><p>Te enviaremos un recordatorio 2 horas antes.</p>' +
+          '<button class="btn navy" type="button" data-action="elegir-cal" data-cal="Google Calendar">Google Calendar</button>' +
+          '<button class="btn navy" type="button" data-action="elegir-cal" data-cal="Outlook">Outlook</button>' +
+          '<button class="btn navy" type="button" data-action="elegir-cal" data-cal="Apple Calendar">Apple Calendar</button>' +
+          '<button class="btn ghost" type="button" data-action="cerrar">Cerrar</button></div>';
+      }
+      if (estado.sheet === "codigo") {
+        return '<div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title"><div class="grab"></div><h2 id="sheet-title">Código de acceso</h2><p>Tu código es ' + esc(evento.codigo) + ".</p><p>Punto de encuentro: " + esc(evento.puntoEncuentro) + ".</p><p>Coordina con " + esc(evento.contacto) + " en " + esc(evento.contactoCanal) + '.</p><button class="btn gold" type="button" data-action="cerrar">Listo</button></div>';
+      }
+      if (estado.sheet === "cancelar") {
+        return '<div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title"><div class="grab"></div><h2 id="sheet-title">Cancelar inscripción</h2><p>Puedes volver a inscribirte más tarde si quedan cupos.</p><button class="btn navy" type="button" data-action="confirmar-cancelar">Cancelar inscripción</button><button class="btn ghost" type="button" data-action="cerrar">Mantener inscripción</button></div>';
+      }
+      return "";
+    }
+
+    function pintarPrincipal() {
+      const vistas = {
+        home: vistaInicio,
+        detail: vistaDetalle,
+        success: vistaExito,
+        mine: vistaMios,
+        notices: vistaAvisos,
+        profile: vistaPerfil
+      };
+      document.getElementById("main").innerHTML = vistas[estado.pantalla]();
+    }
+
+    function pintarAcciones() {
+      const barra = document.getElementById("actionbar");
+      const html = vistaAcciones();
+      barra.innerHTML = html;
+      barra.classList.toggle("hide", html === "");
+    }
+
+    function pintarSheet() {
+      const overlay = document.getElementById("overlay");
+      const html = vistaSheet();
+      if (html) {
+        overlay.innerHTML = html;
+        overlay.setAttribute("aria-hidden", "false");
+        requestAnimationFrame(() => {
+          overlay.classList.add("open");
+          const foco = overlay.querySelector("button.btn, button");
+          if (foco) foco.focus();
+        });
+      } else {
+        overlay.classList.remove("open");
+        overlay.setAttribute("aria-hidden", "true");
+        setTimeout(() => {
+          if (!estado.sheet) overlay.innerHTML = "";
+        }, 280);
+      }
+    }
+
+    function animarPantalla() {
+      const main = document.getElementById("main");
+      main.classList.remove("enter");
+      void main.offsetWidth;
+      main.classList.add("enter");
+      const titulo = main.querySelector("h1");
+      if (titulo) {
+        titulo.setAttribute("tabindex", "-1");
+      }
+    }
+
+    function render() {
+      document.getElementById("app").className = "phone mode-" + estado.pantalla;
+      pintarCabecera();
+      pintarPrincipal();
+      pintarAcciones();
+      document.getElementById("tabbar").innerHTML = vistaPestanas();
+      pintarSheet();
+      animarPantalla();
+      ubicarToast();
+    }
+
+    function ir(destino) {
+      if (destino === "detail") {
+        estado.pantalla = "detail";
+      } else {
+        estado.pantalla = destino;
+        if (destino === "home" || destino === "mine" || destino === "notices" || destino === "profile") {
+          estado.volverA = destino === "profile" || destino === "notices" ? estado.volverA : destino;
+          if (destino === "home" || destino === "mine") estado.volverA = destino;
+        }
+      }
+      estado.sheet = null;
+      render();
+      document.getElementById("main").scrollTop = 0;
+    }
+
+    function abrirEvento(id) {
+      const origen = estado.pantalla;
+      estado.eventoId = id;
+      if (origen === "home" || origen === "mine" || origen === "notices") estado.volverA = origen;
+      estado.pantalla = "detail";
+      estado.sheet = null;
+      render();
+      document.getElementById("main").scrollTop = 0;
+    }
+
+    let toastTimer = 0;
+    function ubicarToast() {
+      const header = document.getElementById("header");
+      document.getElementById("app").style.setProperty("--toast-top", header.offsetHeight + "px");
+    }
+
+    function avisar(mensaje) {
+      const toast = document.getElementById("toast");
+      ubicarToast();
+      toast.textContent = mensaje;
+      toast.classList.remove("show");
+      void toast.offsetWidth;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2800);
+    }
+
+    function onClick(evento) {
+      const boton = evento.target.closest("[data-action]");
+      if (!boton) {
+        if (evento.target.id === "overlay") {
+          estado.sheet = null;
+          pintarSheet();
+        }
+        return;
+      }
+      const accion = boton.dataset.action;
+      if (accion === "categoria") {
+        estado.categoria = boton.dataset.cat;
+        estado.pantalla = "home";
+        render();
+        return;
+      }
+      if (accion === "filtro-estado") {
+        estado.filtroEstado = boton.dataset.estado;
+        estado.pantalla = "home";
+        render();
+        const elegido = document.querySelector('.segment [data-estado="' + estado.filtroEstado + '"]');
+        if (elegido) elegido.focus();
+        return;
+      }
+      if (accion === "filtro-dia") {
+        estado.filtroDia = boton.dataset.dia;
+        estado.pantalla = "home";
+        render();
+        const elegido = document.querySelector('.day-scroll [data-dia="' + estado.filtroDia + '"]');
+        if (elegido) elegido.focus();
+        return;
+      }
+      if (accion === "abrir") {
+        abrirEvento(boton.dataset.id);
+        return;
+      }
+      if (accion === "atras") {
+        ir(estado.volverA || "home");
+        return;
+      }
+      if (accion === "ir") {
+        ir(boton.dataset.destino);
+        return;
+      }
+      if (accion === "ver-todos" || accion === "limpiar") {
+        estado.categoria = "Todos";
+        estado.consulta = "";
+        estado.filtroDia = "todos";
+        estado.filtroEstado = "disponibles";
+        render();
+        return;
+      }
+      if (accion === "ver-historial") {
+        estado.filtroEstado = "historial";
+        estado.filtroDia = "todos";
+        estado.consulta = "";
+        render();
+        return;
+      }
+      if (accion === "inscribir") {
+        const actual = eventoActual();
+        if (!puedeInscribir(actual)) {
+          estado.sheet = "confirmar";
+          pintarSheet();
+          return;
+        }
+        estado.sheet = "confirmar";
+        pintarSheet();
+        return;
+      }
+      if (accion === "confirmar") {
+        const actual = eventoActual();
+        if (!puedeInscribir(actual)) {
+          estado.sheet = "confirmar";
+          pintarSheet();
+          avisar("La inscripción no está disponible.");
+          return;
+        }
+        inscripciones.push(actual.id);
+        guardar();
+        estado.sheet = null;
+        estado.pantalla = "success";
+        estado.volverA = "home";
+        render();
+        return;
+      }
+      if (accion === "calendario") {
+        estado.sheet = "calendario";
+        pintarSheet();
+        return;
+      }
+      if (accion === "elegir-cal") {
+        estado.sheet = null;
+        pintarSheet();
+        avisar("Evento añadido a " + boton.dataset.cal + ". Te avisaremos 2 horas antes.");
+        return;
+      }
+      if (accion === "compartir") {
+        const actual = eventoActual();
+        const fecha = fechaDe(actual);
+        avisar(actual.titulo + ". " + fecha.corta + ". " + lugarCompleto(actual) + ".");
+        return;
+      }
+      if (accion === "codigo") {
+        estado.sheet = "codigo";
+        pintarSheet();
+        return;
+      }
+      if (accion === "pedir-cancelar") {
+        estado.sheet = "cancelar";
+        pintarSheet();
+        return;
+      }
+      if (accion === "confirmar-cancelar") {
+        inscripciones = inscripciones.filter((id) => id !== estado.eventoId);
+        guardar();
+        estado.sheet = null;
+        render();
+        avisar("Inscripción cancelada.");
+        return;
+      }
+      if (accion === "cerrar") {
+        estado.sheet = null;
+        pintarSheet();
+        return;
+      }
+      if (accion === "aviso") {
+        const aviso = avisos.find((item) => item.id === boton.dataset.id);
+        if (aviso && !leidas.includes(aviso.id)) {
+          leidas.push(aviso.id);
+          guardar();
+        }
+        if (aviso && aviso.eventoId) abrirEvento(aviso.eventoId);
+        else {
+          render();
+          avisar("Listo. La notificación quedó revisada.");
+        }
+        return;
+      }
+      if (accion === "marcar-leidas") {
+        leidas = avisos.map((aviso) => aviso.id);
+        guardar();
+        render();
+        avisar("Notificaciones marcadas como leídas.");
+        return;
+      }
+      if (accion === "interes") {
+        estado.categoria = boton.dataset.cat;
+        estado.consulta = "";
+        estado.filtroEstado = "disponibles";
+        estado.filtroDia = "todos";
+        estado.pantalla = "home";
+        estado.volverA = "home";
+        estado.sheet = null;
+        render();
+        return;
+      }
+    }
+
+    document.getElementById("app").addEventListener("click", onClick);
+    document.addEventListener("keydown", (evento) => {
+      if (evento.key === "Escape" && estado.sheet) {
+        estado.sheet = null;
+        pintarSheet();
+      }
+    });
+    render();
+  </script>
+</body>
+</html>
